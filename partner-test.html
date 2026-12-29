@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>YOU: partner personality test</title>
+<style>body{margin:0;background:#eef2f3;color:#17283a;font:16px/1.5 system-ui,sans-serif}main{max-width:560px;margin:auto;padding:24px 18px}
+fieldset{border:0;border-bottom:1px solid #cbd5da;padding:12px 0;margin:0}label{display:inline-block;margin:6px 18px 0 0}button,a.go{display:inline-block;font:inherit;background:#17283a;color:#fff;border:0;border-radius:6px;padding:10px 16px;margin-top:16px;text-decoration:none}</style></head>
+<body><main><h1>Partner personality test</h1><p>Your partner invited you to answer ten questions for your couples budget. It’s free. 1 means “not like me” and 5 means “very like me”.</p>
+<form id="f"><div id="qs"></div><button>Show my result</button></form><div id="r" role="status"></div></main>
+<script>
+const T={O:['Openness','#7a5cc7'],C:['Conscientiousness','#1f7a8c'],E:['Extraversion','#d0662a'],A:['Agreeableness','#3f8f5a'],N:['Emotional sensitivity','#c2476b']};
+const Q=[['O','I like trying unfamiliar things.'],['C','I plan ahead and follow through.'],['E','I get energy from being around people.'],['A','I find it hard to say no when someone needs help.'],['N','Money worries stick in my head.'],['O','I prefer familiar routines.',1],['C','I often lose track of bills or details.',1],['E','I’d usually rather have a quiet night in.',1],['A','I put my own interests first.',1],['N','I stay calm when surprises hit.',1]];
+const $=id=>document.getElementById(id);
+$('qs').innerHTML=Q.map((q,i)=>`<fieldset><legend>${q[1]}</legend>${[1,2,3,4,5].map(v=>`<label><input type="radio" name="q${i}" value="${v}" required> ${v}</label>`).join('')}</fieldset>`).join('');
+$('f').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),s={O:0,C:0,E:0,A:0,N:0};
+Q.forEach(([t,,r],i)=>{const v=+f.get('q'+i);s[t]+=r?6-v:v});
+const top=Object.keys(s).sort((a,b)=>s[b]-s[a])[0],name=T[top][0],msg='My highest trait is '+name+'. Choose it for Partner 2 on the Couples budget page.';
+const sep=/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?';
+$('r').innerHTML=`<h2>Your highest trait: ${name}</h2><p>Send this to your partner so they can add it to your budget.</p><a class="go" href="sms:${sep}body=${encodeURIComponent(msg)}">Text my result</a><p>${msg}</p>`;$('r').scrollIntoView()};
+</script></body></html>
